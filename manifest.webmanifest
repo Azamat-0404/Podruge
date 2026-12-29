@@ -1,0 +1,9 @@
+{
+  "name": "Daily Mood",
+  "short_name": "Daily Mood",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4f0",
+  "theme_color": "#f7f4f0",
+  "icons": []
+}

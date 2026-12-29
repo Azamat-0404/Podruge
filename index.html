@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4f0"><meta name="description" content="Твоё личное пространство для настроения и мыслей">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/style.css">
+<title>Daily Mood — твоё пространство</title>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="logo" href="#" data-page="home"><span class="logo-mark">d.</span><span>daily mood<small>YOUR PRIVATE SPACE</small></span></a>
+    <div class="side-label">МЕНЮ</div>
+    <nav class="side-nav">
+      <button class="nav-link active" data-page="home"><i>⌂</i>Обзор</button>
+      <button class="nav-link" data-page="journal"><i>▤</i>Мой дневник</button>
+      <button class="nav-link" data-page="calendar"><i>▦</i>Календарь</button>
+      <button class="nav-link" data-page="insights"><i>◒</i>Мои состояния</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="privacy-note"><span class="lock">⌑</span><div><b>Твоё пространство</b><small>Личное остаётся личным.</small></div></div>
+      <button class="nav-link" data-page="settings"><i>⚙</i>Настройки</button>
+      <div class="profile"><div class="avatar" id="sideAvatar">A</div><div><b id="sideName">Моё пространство</b><small>Личный дневник</small></div><span class="profile-dot"></span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand"><span class="logo-mark">d.</span> daily mood</div><div class="top-date" id="topDate"></div><div class="top-actions"><button class="round-btn" id="themeToggle" aria-label="Сменить тему">☾</button><button class="round-btn mobile-settings" data-page="settings" aria-label="Настройки">⚙</button></div></header>
+    <div class="content">
+      <section class="page active" id="page-home">
+        <div class="welcome-row"><div><div class="overline">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО <span class="sparkle">✳</span></div><h1>Привет, <em id="welcomeName">дорогая</em>.</h1><p class="subheading">Немного времени для себя — уже хорошее начало.</p></div><div class="date-pill" id="fullDate"></div></div>
+        <div class="home-grid">
+          <article class="hero-card">
+            <div class="hero-top"><div><span class="tag">CHECK IN · СЕГОДНЯ</span><h2>Как ты <em>себя</em> чувствуешь?</h2><p>Выбери то, что ближе именно сейчас.</p></div><div class="hero-flower">✿</div></div>
+            <div class="mood-options" id="moodOptions">
+              <button class="mood-option" data-mood="Отлично"><span class="mood-emoji">☀️</span><b>Отлично</b><small>Много сил</small></button>
+              <button class="mood-option" data-mood="Хорошо"><span class="mood-emoji">🌷</span><b>Хорошо</b><small>Всё спокойно</small></button>
+              <button class="mood-option" data-mood="Нормально"><span class="mood-emoji">☁️</span><b>Нормально</b><small>По-разному</small></button>
+              <button class="mood-option" data-mood="Грустно"><span class="mood-emoji">🌧️</span><b>Грустно</b><small>Нужна пауза</small></button>
+              <button class="mood-option" data-mood="Тяжёлый день"><span class="mood-emoji">🌙</span><b>Тяжёлый</b><small>Будь бережна</small></button>
+            </div>
+            <label class="field-label" for="todayNote">Хочешь оставить пару слов?</label>
+            <textarea id="todayNote" class="soft-input" rows="2" placeholder="Что сегодня занимает твои мысли..."></textarea>
+            <div class="hero-actions"><button class="btn btn-dark" id="saveMood">Сохранить у себя <span>↗</span></button></div>
+            <div class="privacy-line"><span>♧</span> Настроение сохранится только в твоём дневнике.</div>
+          </article>
+          <div class="right-stack">
+            <article class="quote-card"><div class="quote-symbol">“</div><div class="quote-label">МЫСЛЬ НА СЕГОДНЯ</div><p id="dailyQuote">Не обязательно расцветать каждый день. Иногда достаточно просто беречь себя.</p><span class="quote-bottom">a little reminder for you ✳</span></article>
+            <article class="mini-card streak-card"><div class="mini-icon lilac">✧</div><div><span class="mini-label">ТВОЯ РЕГУЛЯРНОСТЬ</span><strong><span id="streakCount">0</span> <small>дней</small></strong><p>Ты находишь время для себя.</p></div></article>
+            <article class="mini-card"><div class="mini-icon peach">♡</div><div><span class="mini-label">ЗАПИСИ В ДНЕВНИКЕ</span><strong id="entryCount">0</strong><p>Мысли, которые ты сохранила.</p></div></article>
+          </div>
+        </div>
+        <div class="section-heading"><div><span class="overline">ТВОЯ ИСТОРИЯ</span><h2>Последние моменты</h2></div><button class="text-link" data-page="journal">Открыть дневник ↗</button></div>
+        <div class="recent-grid" id="recentMoods"></div>
+      </section>
+      <section class="page" id="page-journal">
+        <div class="page-title-row"><div><div class="overline">ЛИЧНОЕ И ПРОСТО ТВОЁ</div><h1>Мой дневник<span class="title-dot">.</span></h1><p class="subheading">Здесь можно записать всё, что хочется оставить себе.</p></div><div class="page-art">✎</div></div>
+        <div class="journal-layout"><article class="editor-card"><div class="editor-top"><span class="tag">НОВАЯ ЗАПИСЬ</span><span class="private-badge">⌑ Только тебе</span></div><input id="entryTitle" class="title-input" placeholder="Название — если хочется"><textarea id="entryBody" class="editor-area" rows="7" placeholder="Начни писать... Здесь не нужно подбирать правильные слова."></textarea><div class="editor-footer"><span id="entryDateLabel"></span><button class="btn btn-dark" id="saveEntry">Сохранить запись ↗</button></div></article>
+        <div class="journal-list-wrap"><div class="list-heading"><div><span class="overline">ТВОИ МЫСЛИ</span><h2>Сохранённое</h2></div><span class="count-chip" id="journalCount">0</span></div><div class="search-wrap"><span>⌕</span><input id="entrySearch" placeholder="Найти запись..."></div><div id="journalList" class="journal-list"></div></div></div>
+      </section>
+      <section class="page" id="page-calendar">
+        <div class="page-title-row"><div><div class="overline">ДНИ, КОТОРЫЕ БЫЛИ ТВОИМИ</div><h1>Календарь<span class="title-dot">.</span></h1><p class="subheading">Маленькая история твоих состояний.</p></div><div class="page-art">☼</div></div>
+        <div class="calendar-layout"><article class="calendar-card"><div class="calendar-head"><button class="round-btn" id="monthPrev">←</button><h2 id="monthTitle"></h2><button class="round-btn" id="monthNext">→</button></div><div class="calendar-weekdays"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div><div class="calendar-days" id="calendarDays"></div><div class="calendar-legend"><span><i class="legend-dot mood-high"></i>Хороший день</span><span><i class="legend-dot mood-mid"></i>Обычный</span><span><i class="legend-dot mood-low"></i>Непростой</span></div></article><article class="day-card"><span class="overline">ВЫБРАННЫЙ ДЕНЬ</span><h2 id="selectedDateTitle">Выбери дату</h2><div id="selectedDayContent" class="day-content empty-state"><span>✧</span><p>Нажми на день в календаре, чтобы увидеть сохранённое настроение и записи.</p></div></article></div>
+      </section>
+      <section class="page" id="page-insights">
+        <div class="page-title-row"><div><div class="overline">БЕЗ ОЦЕНОК И СРАВНЕНИЙ</div><h1>Мои состояния<span class="title-dot">.</span></h1><p class="subheading">Просто наблюдай за собой — в своём темпе.</p></div><div class="page-art">◒</div></div>
+        <div class="range-tabs"><button class="active" data-range="7">7 дней</button><button data-range="30">30 дней</button></div>
+        <div class="insight-top"><article class="insight-card"><span class="overline">ОТМЕЧЕНО ДНЕЙ</span><strong id="insightDays">0</strong><p>Ты уделила себе время.</p></article><article class="insight-card feature"><span class="overline">ЧАЩЕ ВСЕГО</span><strong id="insightTop">—</strong><p>Самое частое состояние за период.</p></article><article class="insight-card"><span class="overline">ЗАПИСИ</span><strong id="insightEntries">0</strong><p>Личных заметок за период.</p></article></div>
+        <article class="chart-card"><div class="chart-heading"><div><span class="overline">ДИНАМИКА</span><h2>Как проходили дни</h2></div><span class="chart-hint">по твоим отметкам</span></div><div id="moodChart" class="mood-chart"></div></article>
+        <article class="distribution-card"><div><span class="overline">РАЗНЫЕ ОТТЕНКИ</span><h2>Распределение настроения</h2></div><div id="moodDistribution" class="distribution"></div></article>
+        <p class="privacy-caption">Эта статистика личная. Она рассчитывается на устройстве.</p>
+      </section>
+      <section class="page" id="page-settings">
+        <div class="page-title-row"><div><div class="overline">НАСТРОЙ ПРОСТРАНСТВО ПОД СЕБЯ</div><h1>Настройки<span class="title-dot">.</span></h1><p class="subheading">Небольшие детали, чтобы было удобно.</p></div><div class="page-art">⚙</div></div>
+        <div class="settings-layout"><article class="settings-card"><div class="settings-section"><div class="settings-icon">☺</div><div class="settings-copy"><h3>Твоё имя</h3><p>Как к тебе обращаться в приложении.</p><div class="inline-field"><input id="profileName" class="soft-input" placeholder="Например, Алина"><button class="btn btn-dark" id="saveProfile">Сохранить</button></div></div></div><div class="settings-section"><div class="settings-icon">☾</div><div class="settings-copy"><h3>Внешний вид</h3><p>Выбери настроение интерфейса.</p><div class="theme-choice"><button id="lightMode" class="theme-tile active"><span>☼</span>Светлая</button><button id="darkMode" class="theme-tile"><span>☾</span>Тёмная</button></div></div></div></article>
+        <article class="settings-card danger-card"><div class="settings-section"><div class="settings-icon danger-icon">⌫</div><div class="settings-copy"><h3>Удалить локальные данные</h3><p>Удалятся записи, настроения и имя с этого браузера. Это нельзя отменить.</p><button class="btn btn-danger" id="clearAll">Удалить мои данные</button></div></div></article></div>
+      </section>
+    </div>
+  </main>
+</div>
+<nav class="mobile-nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="journal"><span>▤</span>Дневник</button><button data-page="calendar"><span>▦</span>Календарь</button><button data-page="insights"><span>◒</span>Состояния</button></nav>
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body></html>
